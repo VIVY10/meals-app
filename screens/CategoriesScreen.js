@@ -6,6 +6,11 @@ import { useNavigation } from "@react-navigation/native";
 function CategoriesScreen() {
   const navigation = useNavigation()
   function renderCategoryItem({ item }) {
+      function pressHandler() {
+    navigation.navigate("MealsOverViewScreen", { 
+      categoryId: item.id,
+    });
+  }
     return (
       <CategoryGridTiles
         title={item.title}
@@ -13,10 +18,6 @@ function CategoriesScreen() {
         onPress={pressHandler}
       />
     );
-  }
-
-  function pressHandler() {
-    navigation.navigate("mealsOverViewScreen", {catId: item.id});
   }
 
   return (
