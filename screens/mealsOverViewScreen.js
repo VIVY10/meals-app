@@ -1,5 +1,6 @@
-import {View, Text} from "react-native";
+import {View, Text, FlatList} from "react-native";
 import { MEALS } from "../data/dummy-data";
+import MealItem from "../components/MealItem";
 
 function MealsOverViewScreen({route}){
     const catId = route.params.categoryId;
@@ -7,10 +8,19 @@ function MealsOverViewScreen({route}){
         return mealItem.categoryIds.indexOf(catId) >= 0;
     })
 
+    function displayMeals({item}){
+        const mealItemProps = {
+            title: item.title,
+            imageUrl: item.imageUrl,
+            duration: item.duration,
+            complexity: item.complexity,
+            affordability: item.affordability
+        }
+        return <MealItem {...mealItemProps}/>
+    }
+
     return(
-        <View>
-            <Text> Meals Over  { catId } </Text>
-        </View>
+        <FlatList data={displayedMeals} renderItem={displayMeals} keyExtractor={(item) => item.id}/>
     )
 }
 
