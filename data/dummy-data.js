@@ -21,7 +21,7 @@ export const MEALS = [
     'Spaghetti with Tomato Sauce',
     'affordable',
     'simple',
-    'https://upload.wikimedia.org/wikipedia/commons/2/20/Spaghetti_Bolognese_mit_Parmesan_oder_Grana_Padano.jpg',
+    'https://www.myfussyeater.com/wp-content/uploads/2016/01/Bertolli-Italian-Tomato-Pasta_001-600x900.jpg',
     20,
     [
       '4 Tomatoes',

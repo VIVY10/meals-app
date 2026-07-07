@@ -13,12 +13,31 @@ export default function App() {
   return (
     <>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="CategoriesScreen">
-          <Stack.Screen name="MealsOverViewScreen" component={MealsOverViewScreen} />
-          <Stack.Screen name="CategoriesScreen" component={CategoriesScreen} />
+        <Stack.Navigator
+          initialRouteName="CategoriesScreen"
+          screenOptions={{
+            headerStyle: { backgroundColor: "#2b0603" },
+            headerTintColor: "#e9f3ed",
+            headerTitleStyle: { fontWeight: "bold" },
+            contentStyle: {
+              backgroundColor: "#3f1f1f",
+            },
+          }}
+        >
+          <Stack.Screen
+            name="MealsOverViewScreen"
+            component={MealsOverViewScreen}
+          />
+          <Stack.Screen
+            name="CategoriesScreen"
+            component={CategoriesScreen}
+            options={{
+              title: "Meals Categories",
+            }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
-      <StatusBar style="auto" />
+      <StatusBar style="light" />
     </>
   );
 }
