@@ -12,9 +12,7 @@ function MealsOverViewScreen({ route, navigation }) {
   });
 
   // title set dynamically
-  const mealsOverviewTitle = CATEGORIES.find((element) => {
-    return element.id === catId;
-  }).title;
+  const mealsOverviewTitle = CATEGORIES.find((element) => element.id === catId).title;
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -22,15 +20,17 @@ function MealsOverViewScreen({ route, navigation }) {
     });
   }, [catId, mealsOverviewTitle]);
 
+
   function displayMeals({ item }) {
     const mealItemProps = {
+      id: item.id,
       title: item.title,
       imageUrl: item.imageUrl,
       duration: item.duration,
       complexity: item.complexity,
       affordability: item.affordability,
     };
-    return <MealItem {...mealItemProps} />;
+    return <MealItem {...mealItemProps}/>;
   }
 
   return (

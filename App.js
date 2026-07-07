@@ -5,6 +5,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import CategoriesScreen from "./screens/CategoriesScreen";
 import MealsOverViewScreen from "./screens/MealsOverViewScreen";
+import MealsDetailsScreen from "./screens/MealsDetailsScreen";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 const Stack = createNativeStackNavigator();
@@ -35,6 +36,7 @@ export default function App() {
               title: "Meals Categories",
             }}
           />
+          <Stack.Screen name="MealsDetailsScreen" component={MealsDetailsScreen} />
         </Stack.Navigator>
       </NavigationContainer>
       <StatusBar style="light" />
